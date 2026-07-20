@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Particle Photo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="main-canvas"></canvas>
+
+    <!-- Upload screen -->
+    <div id="upload-overlay">
+      <div class="brand">
+        <h1>PARTICLE PHOTO</h1>
+        <span class="brand-line"></span>
+        <span class="brand-tag">MOUSE &bull; DUST &bull; MOTION</span>
+      </div>
+      <div id="upload-zone">
+        <div class="upload-content">
+          <div class="upload-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </div>
+          <h2 data-i18n="upload-title">Drop or click to upload a photo</h2>
+          <p data-i18n="upload-desc">Move your mouse over the particles to push them apart</p>
+        </div>
+        <input type="file" id="file-input" accept="image/*">
+      </div>
+      <div id="bottom-bar">
+        <div id="density-picker">
+          <label data-i18n="density">Density</label>
+          <select id="density-select">
+            <option value="100">High</option>
+            <option value="75">Medium</option>
+            <option value="50">Low</option>
+            <option value="33">Sparse</option>
+          </select>
+        </div>
+        <button id="shape-btn" data-i18n="shape">Shape: Circle</button>
+      </div>
+    </div>
+
+    <!-- Toolbar (particle view only) -->
+    <div id="sliders">
+      <div class="slider-row">
+        <label for="force-slider" data-i18n="force">Force</label>
+        <input type="range" id="force-slider" min="100" max="400" value="180">
+        <span id="force-value">180</span>
+      </div>
+      <div class="slider-row">
+        <label for="drift-slider" data-i18n="recover">Recovery</label>
+        <input type="range" id="drift-slider" min="1" max="50" value="6">
+        <span id="drift-value">0.006</span>
+      </div>
+      <div class="slider-row">
+        <label for="speed-slider" data-i18n="response">Response</label>
+        <input type="range" id="speed-slider" min="100" max="400" value="200">
+        <span id="speed-value">200</span>
+      </div>
+    </div>
+
+    <button id="recover-btn" class="top-btn" data-i18n="recover_toggle">Pause: OFF</button>
+
+    <button id="bound-btn" class="top-btn" data-i18n="bound">Bounds: OFF</button>
+
+    <button id="lang-btn" class="icon-btn">中/EN</button>
+
+    <button id="back-btn" class="icon-btn" title="返回上传 / Back to upload" aria-label="Back to upload">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
